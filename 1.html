@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillJugaad - Swap Skills, Not Just Swipes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a133c;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --success: #4cc9f0;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark);
+            background-color: #f9fafc;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.25);
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+        }
+
+        .btn-accent:hover {
+            background-color: #d1146a;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            background: none;
+            border: none;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f5f7ff 0%, #eef1ff 100%);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        /* How It Works Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .step {
+            flex: 1;
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .step:hover {
+            transform: translateY(-10px);
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(67, 97, 238, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--primary);
+            font-size: 32px;
+        }
+
+        .step h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .step p {
+            color: var(--gray);
+        }
+
+        /* Skills Section */
+        .skills {
+            background-color: var(--light);
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 50px;
+        }
+
+        .category {
+            padding: 12px 25px;
+            background-color: white;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .category:hover, .category.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-header {
+            padding: 25px 25px 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .skill-category {
+            display: inline-block;
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .skill-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .skill-user {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-right: 12px;
+        }
+
+        .user-info h4 {
+            font-size: 16px
+            margin-bottom:4px;
+        }
+
+        .user-info p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .skill-body {
+            padding: 20px 25px;
+        }
+
+        .skill-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .skill-footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 25px;
+            background-color: #f9fafc;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .cta h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .cta .btn {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .cta .btn:hover {
+            background-color: var(--light-gray);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .footer-col p {
+            color: #adb5bd;
+            margin-bottom: 25px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-col h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 15px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--dark);
+        }
+
+        .modal h2 {
+            margin-bottom: 25px;
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .steps {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .hero h1 {
+                font-size: 40px;
+            }
+            
+            .cta h2 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .section-title h2 {
+                font-size: 32px;
+            }
+            
+            .cta h2 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .skill-card {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-exchange-alt"></i> SkillJugaad
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#skills">Browse Skills</a></li>
+                    <li><a href="#" id="addSkillBtn">Add Your Skill</a></li>
+                    <li><a href="#" id="loginBtn">Login</a></li>
+                </ul>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Swap <span>Skills</span>, Not Just Swipes</h1>
+                <p>Join a community where knowledge is currency. Teach what you know, learn what you don't. No money involved, just skills exchanged.</p>
+                
+                <div class="hero-btns">
+                    <a href="#skills" class="btn">Browse Skills</a>
+                    <a href="#" class="btn btn-outline" id="addSkillHeroBtn">Share Your Skill</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>SkillJugaad makes it simple to exchange skills with people around you. Follow these three easy steps to get started.</p>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-list-alt"></i>
+                    </div>
+                    <h3>Share Your Skills</h3>
+                    <p>List what you're great at - from guitar to graphic design, cooking to coding. Let others know what you can teach.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Find Your Match</h3>
+                    <p>Discover people who want to learn from you and can teach you something new. Filter by skill, location, or availability.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Start Learning</h3>
+                    <p>Connect, schedule sessions, and grow together. Exchange knowledge through video calls, meetups, or messaging.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>Browse Skills to Exchange</h2>
+                <p>Explore skills shared by our community members. Find someone to learn from and teach in return.</p>
+            </div>
+            
+            <div class="categories">
+                <div class="category active" data-category="all">All Skills</div>
+                <div class="category" data-category="tech">Tech & Coding</div>
+                <div class="category" data-category="creative">Creative Arts</div>
+                <div class="category" data-category="language">Languages</div>
+                <div class="category" data-category="music">Music</div>
+                <div class="category" data-category="other">Other</div>
+            </div>
+            
+            <div class="skills-grid" id="skillsGrid">
+                <!-- Skill cards will be dynamically generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Start Your Skill Journey?</h2>
+            <p>Join thousands of learners and teachers exchanging skills every day. Expand your knowledge, meet new people, and grow together.</p>
+            <a href="#" class="btn" id="ctaBtn">Join SkillJugaad Today</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <a href="#" class="footer-logo">
+                        <i class="fas fa-exchange-alt"></i> SkillJugaad
+                    </a>
+                    <p>Swap Skills, Not Just Swipes. Join our community to exchange knowledge and grow together without any monetary transactions.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#skills">Browse Skills</a></li>
+                        <li><a href="#">Add Your Skill</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-category="tech">Tech & Coding</a></li>
+                        <li><a href="#" data-category="creative">Creative Arts</a></li>
+                        <li><a href="#" data-category="language">Languages</a></li>
+                        <li><a href="#" data-category="music">Music</a></li>
+                        <li><a href="#" data-category="other">Other Skills</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> hello@skilljugaad.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Skill Street, Knowledge City</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 SkillJugaad. All rights reserved. | <a href="#" style="color: #adb5bd;">Privacy Policy</a> | <a href="#" style="color: #adb5bd;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Add Skill Modal -->
+    <div class="modal" id="addSkillModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeAddSkillModal">&times;</span>
+            <h2>Share Your Skill</h2>
+            <form id="addSkillForm">
+                <div class="form-group">
+                    <label for="skillName">Skill Name</label>
+                    <input type="text" id="skillName" class="form-control" placeholder="e.g., Guitar Playing, Python Programming, French Language" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="skillCategory">Category</label>
+                    <select id="skillCategory" class="form-control" required>
+                        <option value="">Select a category</option>
+                        <option value="tech">Tech & Coding</option>
+                        <option value="creative">Creative Arts</option>
+                        <option value="language">Languages</option>
+                        <option value="music">Music</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="skillDescription">Skill Description</label>
+                    <textarea id="skillDescription" class="form-control form-textarea" placeholder="Describe what you can teach, your experience level, and what learners can expect..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="userName">Your Name</label>
+                    <input type="text" id="userName" class="form-control" placeholder="Enter your name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="userEmail">Your Email</label>
+                    <input type="email" id="userEmail" class="form-control" placeholder="Enter your email" required>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%;">Share Skill</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeLoginModal">&times;</span>
+            <h2>Welcome Back</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%; margin-bottom: 20px;">Login</button>
+                
+                <div style="text-align: center;">
+                    <p>Don't have an account? <a href="#" id="switchToSignup" style="color: var(--primary); font-weight: 600;">Sign up here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeSignupModal">&times;</span>
+            <h2>Join SkillJugaad</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" class="form-control" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" class="form-control" placeholder="Create a password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupSkills">Your Skills (comma separated)</label>
+                    <input type="text" id="signupSkills" class="form-control" placeholder="e.g., Guitar, Cooking, Spanish, Web Design">
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%; margin-bottom: 20px;">Create Account</button>
+                
+                <div style="text-align: center;">
+                    <p>Already have an account? <a href="#" id="switchToLogin" style="color: var(--primary); font-weight: 600;">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Sample skill data
+        const skillsData = [
+            {
+                id: 1,
+                title: "Guitar Lessons for Beginners",
+                category: "music",
+                description: "Learn basic chords, strumming patterns, and play your first song in just a few sessions. I've been playing guitar for 8 years.",
+                userName: "Alex Johnson",
+                userInitials: "AJ",
+                userLocation: "New York",
+                lookingFor: "Spanish Language"
+            },
+            {
+                id: 2,
+                title: "Python Programming Basics",
+                category: "tech",
+                description: "I can teach you Python fundamentals, data structures, and simple automation scripts. Perfect for absolute beginners.",
+                userName: "Sam Rivera",
+                userInitials: "SR",
+                userLocation: "San Francisco",
+                lookingFor: "Photography"
+            },
+            {
+                id: 3,
+                title: "French Conversation Practice",
+                category: "language",
+                description: "Native French speaker offering conversational practice. We can focus on pronunciation, everyday vocabulary, and cultural nuances.",
+                userName: "Claire Dubois",
+                userInitials: "CD",
+                userLocation: "Montreal",
+                lookingFor: "Web Design"
+            },
+            {
+                id: 4,
+                title: "Digital Illustration Techniques",
+                category: "creative",
+                description: "Learn to create digital art using Procreate or Photoshop. I'll teach you techniques from sketching to final rendering.",
+                userName: "Maya Chen",
+                userInitials: "MC",
+                userLocation: "Toronto",
+                lookingFor: "Yoga"
+            },
+            {
+                id: 5,
+                title: "Yoga & Meditation Fundamentals",
+                category: "other",
+                description: "Beginner-friendly yoga sessions focusing on basic poses, breathing techniques, and mindfulness meditation practices.",
+                userName: "Raj Patel",
+                userInitials: "RP",
+                userLocation: "London",
+                lookingFor: "Cooking"
+            },
+            {
+                id: 6,
+                title: "Web Development with React",
+                category: "tech",
+                description: "Learn to build modern, responsive web applications using React. I'll guide you from setup to deployment.",
+                userName: "Taylor Kim",
+                userInitials: "TK",
+                userLocation: "Austin",
+                lookingFor: "Guitar"
+            }
+        ];
+
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        const categories = document.querySelectorAll('.category');
+        const skillsGrid = document.getElementById('skillsGrid');
+        const addSkillModal = document.getElementById('addSkillModal');
+        const loginModal = document.getElementById('loginModal');
+        const signupModal = document.getElementById('signupModal');
+        const addSkillBtn = document.getElementById('addSkillBtn');
+        const addSkillHeroBtn = document.getElementById('addSkillHeroBtn');
+        const loginBtn = document.getElementById('loginBtn');
+        const ctaBtn = document.getElementById('ctaBtn');
+        const closeAddSkillModal = document.getElementById('closeAddSkillModal');
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const closeSignupModal = document.getElementById('closeSignupModal');
+        const switchToSignup = document.getElementById('switchToSignup');
+        const switchToLogin = document.getElementById('switchToLogin');
+        const addSkillForm = document.getElementById('addSkillForm');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Category Filtering
+        categories.forEach(category => {
+            category.addEventListener('click', () => {
+                // Remove active class from all categories
+                categories.forEach(cat => cat.classList.remove('active'));
+                
+                // Add active class to clicked category
+                category.classList.add('active');
+                
+                // Filter skills
+                const categoryType = category.getAttribute('data-category');
+                filterSkills(categoryType);
+            });
+        });
+        
+        // Filter skills by category
+        function filterSkills(category) {
+            // Clear the grid
+            skillsGrid.innerHTML = '';
+            
+            // Filter skills based on category
+            const filteredSkills = category === 'all' 
+                ? skillsData 
+                : skillsData.filter(skill => skill.category === category);
+            
+            // Display filtered skills
+            displaySkills(filteredSkills);
+        }
+        
+        // Display skills in the grid
+        function displaySkills(skills) {
+            skills.forEach(skill => {
+                const skillCard = document.createElement('div');
+                skillCard.className = 'skill-card';
+                skillCard.setAttribute('data-category', skill.category);
+                
+                // Category badge text
+                let categoryText = '';
+                switch(skill.category) {
+                    case 'tech': categoryText = 'Tech & Coding'; break;
+                    case 'creative': categoryText = 'Creative Arts'; break;
+                    case 'language': categoryText = 'Languages'; break;
+                    case 'music': categoryText = 'Music'; break;
+                    default: categoryText = 'Other';
+                }
+                
+                skillCard.innerHTML = `
+                    <div class="skill-header">
+                        <span class="skill-category">${categoryText}</span>
+                        <h3 class="skill-title">${skill.title}</h3>
+                        <div class="skill-user">
+                            <div class="user-avatar">${skill.userInitials}</div>
+                            <div class="user-info">
+                                <h4>${skill.userName}</h4>
+                                <p>${skill.userLocation}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-body">
+                        <p class="skill-description">${skill.description}</p>
+                    </div>
+                    <div class="skill-footer">
+                        <div>
+                            <strong>Looking for:</strong> ${skill.lookingFor}
+                        </div>
+                        <button class="btn btn-accent connect-btn" data-id="${skill.id}">Connect</button>
+                    </div>
+                `;
+                
+                skillsGrid.appendChild(skillCard);
+            });
+            
+            // Add event listeners to connect buttons
+            document.querySelectorAll('.connect-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const skillId = this.getAttribute('data-id');
+                    alert(`You've requested to connect for this skill! Skill ID: ${skillId}`);
+                });
+            });
+        }
+        
+        // Modal Functions
+        function openModal(modal) {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal(modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Event Listeners for Modals
+        addSkillBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeModal(loginModal);
+            closeModal(signupModal);
+            openModal(addSkillModal);
+        });
+        
+        addSkillHeroBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeModal(loginModal);
+            closeModal(signupModal);
+            openModal(addSkillModal);
+        });
+        
+        loginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeModal(addSkillModal);
+            closeModal(signupModal);
+            openModal(loginModal);
+        });
+        
+        ctaBtn.addEventListener
